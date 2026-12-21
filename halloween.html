@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aluguel de fantasias de Halloween.">
+    <title>Halloween | Pegasus Fantasias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/carrinho.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+</head>
+<body data-page="halloween">
+    <div class="topbar topbar-halloween">A TEMPORADA MAIS CRIATIVA DO ANO</div>
+
+    <header class="header">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">P</span>
+            <span class="brand-name">PEGASUS<small>FANTASIAS & FIGURINOS</small></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <nav class="nav" id="mainNav">
+            <a href="index.html">Início</a>
+            <a href="index.html#fantasias">Fantasias</a>
+            <a href="index.html#mascotes">Mascotes</a>
+            <a class="active" href="halloween.html">Halloween</a>
+            <a href="index.html#sobre">Sobre nós</a>
+        </nav>
+        <button class="cart-button" data-cart-open>
+            <span class="cart-icon">▢</span>
+            <span class="cart-label">Carrinho</span>
+            <span class="cart-count" data-cart-count>0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="halloween-hero">
+            <img src="https://images.unsplash.com/photo-1509557965875-b88c97052f0e?auto=format&fit=crop&w=1800&q=85" alt="Decoração temática de Halloween">
+            <div class="halloween-shade"></div>
+            <div class="halloween-hero-content">
+                <p class="eyebrow eyebrow-light">UMA NOITE PARA SAIR DO COMUM</p>
+                <h1>Entre no lado <em>fantástico.</em></h1>
+                <p>Figurinos para uma noite cheia de mistério, criatividade e diversão.</p>
+                <a class="button button-light" href="#halloweenCatalogo">Explorar coleção →</a>
+            </div>
+            <span class="halloween-stamp">HALLOWEEN<br>COLLECTION</span>
+        </section>
+
+        <section class="section halloween-intro">
+            <div>
+                <p class="eyebrow">ESCOLHA SEU PERSONAGEM</p>
+                <h2>Uma noite. Infinitas <em>possibilidades.</em></h2>
+            </div>
+            <p>Do clássico ao misterioso, escolha uma fantasia que combine com sua ideia de Halloween.</p>
+        </section>
+
+        <section class="section halloween-products" id="halloweenCatalogo">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">COLEÇÃO TEMÁTICA</p>
+                    <h2>Fantasias de <em>Halloween.</em></h2>
+                </div>
+                <label class="search-box search-box-dark">
+                    <span>⌕</span>
+                    <input id="searchHalloween" type="search" placeholder="Buscar fantasia">
+                </label>
+            </div>
+            <div class="product-grid" id="halloweenGrid">
+                <p class="loading-message">Carregando fantasias...</p>
+            </div>
+        </section>
+
+        <section class="halloween-note">
+            <span>✳</span>
+            <div>
+                <p class="eyebrow eyebrow-light">DICA PEGASUS</p>
+                <h2>O detalhe faz <em>toda a diferença.</em></h2>
+                <p>Complete seu figurino com acessórios e aproveite a ocasião para criar sua própria versão de um personagem.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand-block">
+                <a class="brand brand-footer" href="index.html">
+                    <span class="brand-mark">P</span>
+                    <span class="brand-name">PEGASUS<small>FANTASIAS & FIGURINOS</small></span>
+                </a>
+                <p>Personagens, figurinos e experiências para transformar ocasiões em boas lembranças.</p>
+            </div>
+            <div class="footer-column">
+                <h3>NAVEGUE</h3>
+                <a href="index.html">Início</a>
+                <a href="index.html#fantasias">Fantasias</a>
+                <a href="index.html#mascotes">Mascotes</a>
+                <a href="halloween.html">Halloween</a>
+            </div>
+            <div class="footer-column">
+                <h3>ATENDIMENTO</h3>
+                <span>Informações demonstrativas</span>
+                <span>Contato a definir</span>
+            </div>
+            <div class="footer-column">
+                <h3>REDES SOCIAIS</h3>
+                <span>Instagram · a definir</span>
+                <span>WhatsApp · a definir</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 PEGASUS FANTASIAS. PROJETO ACADÊMICO SENAI.</span>
+            <span>FEITO PARA CELEBRAR A IMAGINAÇÃO.</span>
+        </div>
+    </footer>
+
+    <dialog class="cart-dialog" id="cartDialog">
+        <div class="cart-header">
+            <div><p class="eyebrow">SUA SELEÇÃO</p><h2>Meu carrinho</h2></div>
+            <button class="close-button" data-cart-close>×</button>
+        </div>
+        <div class="cart-items" id="cartItems"><p class="empty-cart">Seu carrinho está vazio.</p></div>
+        <div class="cart-total"><span>Total da locação</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <form class="checkout-form" id="checkoutForm">
+            <p class="eyebrow">DADOS PARA A LOCAÇÃO</p>
+            <div class="form-row">
+                <label>Nome completo<input name="nome" type="text" minlength="3" required placeholder="Seu nome"></label>
+                <label>Telefone<input name="telefone" type="tel" minlength="8" required placeholder="(00) 00000-0000"></label>
+            </div>
+            <div class="form-row">
+                <label>Data de retirada<input name="retirada" type="date" required></label>
+                <label>Data de devolução<input name="devolucao" type="date" required></label>
+            </div>
+            <button class="button button-dark checkout-button" id="checkoutButton" type="submit">Solicitar locação →</button>
+            <p class="checkout-note">Projeto acadêmico: a solicitação é demonstrativa e não envolve pagamento online.</p>
+            <p class="form-message" id="checkoutMessage"></p>
+        </form>
+    </dialog>
+</body>
+</html>
